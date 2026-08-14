@@ -1,0 +1,8 @@
+{
+  "states": 34,
+  "weeks": 76,
+  "start_week": "2020-03-01",
+  "end_week": "2021-08-08",
+  "negative_weekly_totals_clipped": 2,
+  "mobility_values_missing_pct": 2.12
+}
