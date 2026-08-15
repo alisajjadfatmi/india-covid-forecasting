@@ -14,7 +14,7 @@ State-level analysis exposes timing differences hidden by an India total: the 20
 
 The model predicts the log change from the latest observed week, using current and 1/2/4-week case lags, a four-week case mean, recent growth, one-week-lagged mobility, seasonal terms, state identity and log population. A compact histogram gradient-boosted model captures non-linear interactions. Its forecast is blended with persistence; the weight is selected from five values using only the final eight weeks of each training window. This dampening lets the method revert to persistence when a trend model is not supported.
 
-Evaluation uses five expanding four-week folds from 28 March to 8 August 2021 (680 state-week forecasts). No target from a test fold enters model fitting or weight selection. Metrics are MAE, WAPE, RMSLE and percentage bias.
+Evaluation uses five expanding four-week folds from 28 March to 8 August 2021 (680 state-week forecasts). No target from a test fold enters model fitting or weight selection. MAE expresses error in state-week cases, WAPE is the primary volume-weighted metric, RMSLE emphasizes proportional error, and percentage bias detects systematic over- or underprediction.
 
 ## Results
 
@@ -31,7 +31,9 @@ State errors remain uneven. Among high-burden states, Odisha and Kerala have the
 
 ## Assumptions and limitations
 
-Reported cases depend on testing and reporting practices. Mobility is an anonymized, opted-in sample measured relative to a January-February 2020 baseline and has privacy-related missingness. Population is static and partly reconciled to later boundaries. Testing, vaccination, variants, policy and weather are omitted; mobility associations are predictive, not causal. Backtests cover one major wave, so accuracy may change under a different variant or surveillance regime.
+The forecast assumes reported cases are a stable-enough short-horizon target, all lagged inputs are available when a forecast is issued, states share enough structure for a pooled model, and patterns learned from earlier weeks remain informative in later folds. These are practical forecasting assumptions, not causal claims.
+
+Reported cases still depend on testing and reporting practices. Mobility is an anonymized, opted-in sample measured relative to a January-February 2020 baseline and has privacy-related missingness. Population is static and partly reconciled to later boundaries. Testing, vaccination, variants, policy and weather are omitted. Backtests cover one major wave, so accuracy may change under a different variant or surveillance regime.
 
 ## Sources
 
